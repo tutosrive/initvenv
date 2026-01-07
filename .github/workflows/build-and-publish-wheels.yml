@@ -126,9 +126,9 @@ jobs:
         env:
           TWINE_USERNAME: __token__
           # Test
-          # TWINE_PASSWORD: ${{ secrets.PYPI_UPLOAD_TEST }}
+          TWINE_PASSWORD: ${{ secrets.PYPI_UPLOAD_TEST }}
           # Production
-          TWINE_PASSWORD: ${{ secrets.PYPI_UPLOAD }}
+          # TWINE_PASSWORD: ${{ secrets.PYPI_UPLOAD }}
         # Prodcution
         # run: python -m twine upload dist/*.whl
         # Test
