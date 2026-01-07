@@ -126,13 +126,13 @@ jobs:
         env:
           TWINE_USERNAME: __token__
           # Test
-          TWINE_PASSWORD: ${{ secrets.PYPI_UPLOAD_TEST }}
+          # TWINE_PASSWORD: ${{ secrets.PYPI_UPLOAD_TEST }}
           # Production
-          # TWINE_PASSWORD: ${{ secrets.PYPI_UPLOAD }}
+          TWINE_PASSWORD: ${{ secrets.PYPI_UPLOAD }}
         # Prodcution
-        # run: python -m twine upload dist/*.whl
+        run: python -m twine upload dist/*.whl
         # Test
-        run: python -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*.whl
+        # run: python -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*.whl
 
       - name: Upload artifact (wheel)
         uses: actions/upload-artifact@v4
