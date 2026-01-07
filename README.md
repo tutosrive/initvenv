@@ -14,6 +14,10 @@
 <img alt="PyPI - Format" src="https://img.shields.io/pypi/format/initvenv">
 <img alt="PyPI - Status" src="https://img.shields.io/pypi/status/initvenv">
 <a href="https://github.com/Dev2Forge/initvenv/actions/workflows/build-and-publish-wheels.yml"><img src="https://github.com/Dev2Forge/initvenv/actions/workflows/build-and-publish-wheels.yml/badge.svg"/></a>
+<img alt="GitHub Issues or Pull Requests" src="https://img.shields.io/github/issues/dev2forge/init-venv">
+<img alt="GitHub Issues or Pull Requests" src="https://img.shields.io/github/issues-pr/dev2forge/init-venv">
+<img alt="GitHub top language" src="https://img.shields.io/github/languages/top/dev2forge/init-venv">
+
 
 
 ## [Init Venv Home (Website)](https://www.dev2forge.software/initvenv/)
