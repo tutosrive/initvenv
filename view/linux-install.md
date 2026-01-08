@@ -78,15 +78,20 @@ sudo ln -s ~/.local/bin/initvenv /usr/local/bin/initvenv
 Alternatively, if you don't have sudo access or prefer not to use it:
 
 ```bash
-# Ensure ~/.local/bin is in your PATH
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+# Ensure ~/.local/bin is in your PATH (only add if not already present)
+if ! grep -q '$HOME/.local/bin' ~/.bashrc; then
+  echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+fi
 source ~/.bashrc
 ```
 
 For Zsh users:
 
 ```bash
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+# Ensure ~/.local/bin is in your PATH (only add if not already present)
+if ! grep -q '$HOME/.local/bin' ~/.zshrc; then
+  echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+fi
 source ~/.zshrc
 ```
 
@@ -128,10 +133,17 @@ The command will:
 
 ## Alternative: Manual PATH Setup
 
-If you prefer not to use a symbolic link, you can add the binary location directly to your PATH:
+If you prefer not to use a symbolic link, you can add the binary location directly to your PATH. 
+
+**Note**: Check if the path is already in your configuration file before adding to avoid duplicates:
 
 ```bash
-# Add to ~/.bashrc or ~/.zshrc
+# Check if already in PATH
+grep '$HOME/.local/bin' ~/.bashrc  # for Bash
+grep '$HOME/.local/bin' ~/.zshrc   # for Zsh
+
+# If not present, add it manually by editing the file
+# Add this line to ~/.bashrc or ~/.zshrc:
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
