@@ -31,11 +31,12 @@ title: InitVenv - CLI tool
 - [Requirements](#requirements)
 - [Important Notes](#important-notes)
 
-**InitVenv** is a cross-platform automation tool that streamlines Python development workflow by automatically creating Python virtual environments, installing project dependencies from `requirements.txt`, and activating the environment with a single command execution. Currently supports Windows, with **Linux** and **macOS** support planned for future releases.
+**InitVenv** is a cross-platform automation tool that streamlines Python development workflow by automatically creating Python virtual environments, installing project dependencies from `requirements.txt`, and activating the environment with a single command execution. Currently supports **Windows** and **Linux**, with **macOS** support planned for future releases.
 
 ## Features
 
 - **One-command setup**: Create Python virtual environment, install requirements, and activate with a single command
+- **Cross-platform support**: Works on Windows and Linux systems
 - **Windows integration**: Works seamlessly with Windows File Explorer
 - **Automatic detection**: Finds and installs requirements from `requirements.txt` automatically
 - **Path flexibility**: Supports both absolute and relative paths
@@ -44,10 +45,10 @@ title: InitVenv - CLI tool
 ## Requirements
 
 - Python installed and added to system PATH
-- **Windows operating system** (_currently Windows-only_)
+- **Windows** or **Linux** operating system
 
 ## Important Notes
 
 - The `requirements.txt` file must contain the dependencies **before** running InitVenv
 - The program will not understand requirements once the virtual environment is created
-- Currently supports Windows systems only
+- Available for Windows and Linux systems
