@@ -39,6 +39,7 @@ minima:
   nav_pages:
     - index.md
     - view/download.md
+    - view/linux-install.md
     - view/howuse.md
     - view/screenshots.md
     - about.md
