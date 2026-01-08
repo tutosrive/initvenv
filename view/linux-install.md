@@ -79,7 +79,7 @@ Alternatively, if you don't have sudo access or prefer not to use it:
 
 ```bash
 # Ensure ~/.local/bin is in your PATH (only add if not already present)
-if ! grep -q '$HOME/.local/bin' ~/.bashrc; then
+if ! grep -q '.local/bin' ~/.bashrc; then
   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 fi
 source ~/.bashrc
@@ -89,7 +89,7 @@ For Zsh users:
 
 ```bash
 # Ensure ~/.local/bin is in your PATH (only add if not already present)
-if ! grep -q '$HOME/.local/bin' ~/.zshrc; then
+if ! grep -q '.local/bin' ~/.zshrc; then
   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 fi
 source ~/.zshrc
@@ -139,8 +139,8 @@ If you prefer not to use a symbolic link, you can add the binary location direct
 
 ```bash
 # Check if already in PATH
-grep '$HOME/.local/bin' ~/.bashrc  # for Bash
-grep '$HOME/.local/bin' ~/.zshrc   # for Zsh
+grep '.local/bin' ~/.bashrc  # for Bash
+grep '.local/bin' ~/.zshrc   # for Zsh
 
 # If not present, add it manually by editing the file
 # Add this line to ~/.bashrc or ~/.zshrc:
