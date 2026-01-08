@@ -14,8 +14,7 @@ permalink: /about
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request. **I’d be glad to receive help writing the Linux and macOS versions, and adding compatibility with the Windows file system (in this PyPI version — the original version already includes that compatibility).
-**
+Contributions are welcome! Please feel free to submit a Pull Request. **Init-Venv now supports both Windows and Linux! We'd be glad to receive help adding macOS compatibility and improving the existing platform support.**
 
 See the [Release Notes](https://github.com/Dev2Forge/Init-Venv/releases) for detailed development history and changelog.
 
