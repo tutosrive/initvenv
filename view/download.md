@@ -8,12 +8,6 @@ permalink: /view/download
     <button class="itch-download-btn" type="button" id="download_button">Download Now!</button>
 </div>
 
-<div class="center" style="margin-top: 20px;">
-    <a href="https://sourceforge.net/projects/init-venv/files/latest/download" rel="nofollow">
-        <img alt="Download Init-Venv" src="https://a.fsdn.com/con/app/sf-download-button" width="276" height="48" srcset="https://a.fsdn.com/con/app/sf-download-button?button_size=2x 2x">
-    </a>
-</div>
-
 <nav id="toc">
   <h3>Table of Contents</h3>
   <ul>
@@ -21,7 +15,6 @@ permalink: /view/download
     <ul>
       <li><a href="#blue-screen-solution-windows-run-prevention">Blue Screen Solution (Windows Run Prevention)</a></li>
     </ul>
-    <li><a href="#sourceforge-download">SourceForge Download</a></li>
     <li><a href="#pip-install">pip install</a></li>
   </ul>
 </nav>
@@ -37,19 +30,7 @@ permalink: /view/download
 - <img src="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/dev2forge/InitVenv/probl1.png" alt="probl1" loading="lazy">
 - <img src="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/dev2forge/InitVenv/probl2.png" alt="probl2" loading="lazy">
 
----
-
-## SourceForge Download
-
-You can also download Init-Venv from SourceForge, which provides binaries for multiple platforms including Windows and Linux:
-
-<div class="center">
-    <a href="https://sourceforge.net/projects/init-venv/files/latest/download" rel="nofollow">
-        <img alt="Download Init-Venv" src="https://a.fsdn.com/con/app/sf-download-button" width="276" height="48" srcset="https://a.fsdn.com/con/app/sf-download-button?button_size=2x 2x">
-    </a>
-</div>
-
-Visit the [Init-Venv SourceForge project page](https://sourceforge.net/projects/init-venv/) for all available downloads.
+--- 
 
 For Linux installation instructions using the binary, see our [Linux Installation Guide](/initvenv/view/linux-install).
 
