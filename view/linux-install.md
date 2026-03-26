@@ -39,7 +39,6 @@ On many modern Linux distributions, Python installations are externally-managed 
 
 Download the latest Linux binary from one of these sources:
 
-- **SourceForge**: [https://sourceforge.net/projects/init-venv/files/](https://sourceforge.net/projects/init-venv/files/)
 - **itch.io**: [https://tutosrive.itch.io/initvenv](https://tutosrive.itch.io/initvenv)
 
 Choose the appropriate architecture for your system:
