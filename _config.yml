@@ -45,7 +45,7 @@ minima:
 
   social_links:
     - title: Init Venv
-      icon: itch
+      icon: GitHub
       url: "https://tutosrive.itch.io/initvenv"
 
 # Project Variables (puedes usarlas en tus layouts y includes)
