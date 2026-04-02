@@ -34,18 +34,6 @@ permalink: /view/download
 
 For Linux installation instructions using the binary, see our [Linux Installation Guide](/initvenv/view/linux-install).
 
----
-
-## pip install
-
-> Important: If you want the command to be available globally, you must install .__. in the global Python installation — that is, outside of virtual environments.
-
-1. open a CMD and write
-   ```shell
-    pip install initvenv
-   ```
-2. Once installed, you can use it (As I said before, this version only allows calls from the console, not from Windows File Explorer)
-
 <script type="text/javascript" src="https://static.itch.io/api.js"></script>
 <script type="text/javascript">
   Itch.attachBuyButton(document.getElementById("download_button"), {
