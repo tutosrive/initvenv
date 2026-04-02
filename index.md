@@ -15,12 +15,6 @@ title: InitVenv - CLI tool
   <a href="https://github.com/tutosrive"><img alt="Static Badge" src="https://img.shields.io/badge/author-tutosrive-black?style=plastic"></a>
   <a href="https://pepy.tech/projects/initvenv"><img alt="Pypi Downloads" src="https://static.pepy.tech/personalized-badge/initvenv?period=total&units=NONE&left_color=BLACK&right_color=GREEN&left_text=downloads"></a>
   <img alt="PyPI - Downloads" src="https://img.shields.io/pypi/dm/initvenv?label=pypi-dm">
-  <img alt="PyPI - License" src="https://img.shields.io/pypi/l/initvenv">
-  <img alt="SourceForge Downloads" src="https://img.shields.io/sourceforge/dt/init-venv?label=sourceforge.net">
-  <img alt="PyPI - Version" src="https://img.shields.io/pypi/v/initvenv">
-  <img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/initvenv">
-  <img alt="PyPI - Format" src="https://img.shields.io/pypi/format/initvenv">
-  <img alt="PyPI - Status" src="https://img.shields.io/pypi/status/initvenv">
   <a href="https://github.com/Dev2Forge/initvenv/actions/workflows/build-and-publish-wheels.yml"><img src="https://github.com/Dev2Forge/initvenv/actions/workflows/build-and-publish-wheels.yml/badge.svg" /></a>
 </article>
 
