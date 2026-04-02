@@ -44,17 +44,9 @@ minima:
     - about.md
 
   social_links:
-    - title: Init Venv - PyPI Version
-      icon: github
-      url: "https://github.com/Dev2Forge/initvenv/"
-
-    - title: Init Venv - Native Version
-      icon: github
-      url: "https://github.com/Dev2Forge/Init-Venv/"
-
-    - title: Init Venv - PyPI Version
-      icon: python
-      url: "https://pypi.org/project/initvenv/"
+    - title: Init Venv
+      icon: itch
+      url: "https://tutosrive.itch.io/initvenv"
 
 # Project Variables (puedes usarlas en tus layouts y includes)
 PROJECT_NAME: "Init Venv"
