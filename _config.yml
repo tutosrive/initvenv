@@ -6,8 +6,8 @@ author:
   name: Dev2Forge
   email: support@dev2forge.software
 
-url: "https://www.dev2forge.software"
-baseurl: "/initvenv"
+url: "https://initvenv.pages.dev"
+baseurl: ""
 
 # disqus:
 #   shortname: init-venv
