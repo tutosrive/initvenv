@@ -5,7 +5,8 @@ permalink: /view/download
 ---
 
 <div class="center">
-    <button class="itch-download-btn" type="button" id="download_button">Download Now!</button>
+    <button class="itch-download-btn" type="button" id="download_button">Buy Now - itch.io!</button>
+    <a class="itch-download-btn" href="https://buymeacoffee.com/tutosrive/extras" type="button" id="download_button_bmac">Buy Now! - Buy Me A Coffee</a>
 </div>
 
 <nav id="toc">
@@ -15,7 +16,6 @@ permalink: /view/download
     <ul>
       <li><a href="#blue-screen-solution-windows-run-prevention">Blue Screen Solution (Windows Run Prevention)</a></li>
     </ul>
-    <li><a href="#pip-install">pip install</a></li>
   </ul>
 </nav>
 
