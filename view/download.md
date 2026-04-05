@@ -20,7 +20,7 @@ permalink: /view/download
 </nav>
 
 ## Original Version (C# native version)
-1. Download from [itch.io](https://tutosrive.itch.io/initvenv)
+1. Download from [itch.io](https://tutosrive.itch.io/initvenv) OR [Buy Me A Coffee](https://buymeacoffee.com/tutosrive/extras)
 2. Run the installer
 3. The installer will:
    - Copy `InitVenv-{architecture}.exe` and `InitVenv.bat` to your chosen directory
