@@ -98,29 +98,13 @@ jobs:
           python -m pip install build twine wheel setuptools
 
       - name: Build wheel
+        env:
+          INITVENV_PLATFORM_TAG: ${{ matrix.plat_tag }}
         run: python -m build --wheel
 
-      - name: Rename wheel to platform tag
+      - name: Validate wheel
         shell: pwsh
-        run: |
-          # Selecciona el wheel más reciente en dist/
-          $w = Get-ChildItem -Path dist -Filter "*.whl" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-          if (-not $w) { throw "Wheel not found in dist/ after build" }
-
-          $old = $w.Name
-          $plat = "${{ matrix.plat_tag }}"
-
-          # Si el filename contiene 'py3-none-any', reemplázalo; si no, inserta el tag antes de la extensión
-          if ($old -match 'py3-none-any') {
-            $new = $old -replace 'py3-none-any', "py3-none-$plat"
-          } else {
-            $base = [System.IO.Path]::GetFileNameWithoutExtension($old)
-            $ext = [System.IO.Path]::GetExtension($old)
-            $new = "$base-$plat$ext"
-          }
-
-          Write-Host "Renaming $old -> $new"
-          Rename-Item -Path $w.FullName -NewName $new
+        run: python -m twine check dist/*.whl
 
       - name: Publish wheel to PyPI
         env:
