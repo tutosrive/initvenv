@@ -9,7 +9,11 @@ jobs:
   build-and-publish:
     name: Build wheel for ${{ matrix.folder }}
     runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+      packages: write
     strategy:
+      fail-fast: false
       matrix:
         include:
           - folder: win-x86
@@ -102,9 +106,29 @@ jobs:
           INITVENV_PLATFORM_TAG: ${{ matrix.plat_tag }}
         run: python -m build --wheel
 
+      - name: Verify tag matches wheel version
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        shell: python
+        run: |
+          import glob, os, sys
+          tag = os.environ["GITHUB_REF_NAME"].removeprefix("v")
+          whls = glob.glob("dist/*.whl")
+          if not whls:
+              sys.exit("Error: no se encontró ninguna wheel en dist/")
+          ver = os.path.basename(whls[0]).split("-")[1]
+          print(f"Tag: {tag} | Wheel: {ver}")
+          if tag != ver:
+              sys.exit(f"Error: el tag ({tag}) no coincide con la versión de la wheel ({ver})")
+
       - name: Validate wheel
-        shell: pwsh
         run: python -m twine check dist/*.whl
+
+      - name: Upload artifact (wheel)
+        uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.plat_tag }}
+          path: dist/*.whl
 
       - name: Publish wheel to PyPI
         env:
@@ -113,17 +137,7 @@ jobs:
           # TWINE_PASSWORD: ${{ secrets.PYPI_UPLOAD_TEST }}
           # Production
           TWINE_PASSWORD: ${{ secrets.PYPI_UPLOAD }}
-        # Prodcution
-        run: python -m twine upload dist/*.whl
+        # Production
+        run: python -m twine upload --verbose --non-interactive dist/*.whl
         # Test
-        # run: python -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*.whl
-
-      - name: Upload artifact (wheel)
-        uses: actions/upload-artifact@v4
-        with:
-          name: wheel-${{ matrix.plat_tag }}
-          path: dist/*.whl
-
-    permissions:
-      contents: read
-      packages: write
+        # run: python -m twine upload --verbose --non-interactive --repository-url https://test.pypi.org/legacy/ dist/*.whl
