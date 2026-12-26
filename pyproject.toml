@@ -24,6 +24,11 @@ keywords = [
     "uv-commands"
 ]
 
+dependencies = [
+    "chromolog==0.2.5",
+    "chromologger==0.3.1"
+]
+
 requires-python = ">=3.10"
 
 classifiers = [
