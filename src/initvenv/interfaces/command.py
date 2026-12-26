@@ -1,12 +1,7 @@
 from abc import ABC, abstractmethod
-from enum import StrEnum
 
+from initvenv.enums.env_types import EnvironmentType
 
-class EnvironmentType(StrEnum):
-    """Environment Manager Type."""
-    UV="uv"
-    HATCH="hatch"
-    PIP="pip"
 
 class CommandI(ABC):
     """CLI Command Interface."""
