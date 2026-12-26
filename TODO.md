@@ -1,4 +1,46 @@
 # Fixes and Features TODO
 
-## Fixes
-- [ ] Remove this section from commands (When is called from CLI): <img height="20" alt="image" src="https://github.com/user-attachments/assets/eae8c1bb-3846-47e2-9e08-78d03f2c957e" />
+## Feature
+
+### Planned To v0.3.0
+- [ ] Initialize Virtual Environment and install requirements just one command (inivenv)
+    - [ ] `pip` _planned_ to`v0.3.0`
+    - [ ] `uv` _planned_ to`v0.3.1`
+    - [ ] `hatch` _planned_ to`v0.3.2`
+    - [ ] `virtualenv` _planned_ to`v0.3.3`
+    - [ ] `poetry` _planned_ to`v0.3.4`
+### Planned To v0.3.5
+- [ ] Sync dependencies after changes
+    - [ ] `pip` _planned_ to`v0.3.5`
+    - [ ] `uv` _planned_ to`v0.3.6`
+    - [ ] `hatch` _planned_ to`v0.3.7`
+    - [ ] `virtualenv` _planned_ to`v0.3.8`
+    - [ ] `poetry` _planned_ to`v0.3.9`
+### Planned To v0.3.10
+- [ ] List dependencies of environment
+    - [ ] `pip` _planned_ to`v0.3.10`
+    - [ ] `uv` _planned_ to`_planned_ tov0.3.11`
+    - [ ] `hatch` _planned_ to`v0.3.11`
+    - [ ] `virtualenv` _planned_ to`v0.3.12`
+    - [ ] `poetry` _planned_ to`v0.3.13`
+### Planned To v0.4.0
+- [ ] Freeze dependencies in requirements file
+    - [ ] `pip` _planned_ to`v0.4.0`
+    - [ ] `uv` _planned_ to`v0.4.1`
+    - [ ] `hatch` _planned_ to`v0.4.2`
+    - [ ] `virtualenv` _planned_ to`v0.4.3`
+    - [ ] `poetry` _planned_ to`v0.4.4`
+### Planned To v0.4.5
+- [ ] Check dependencies compatibility
+    - [ ] `pip` _planned_ to`v0.4.5`
+    - [ ] `uv` _planned_ to`v0.4.6`
+    - [ ] `hatch` _planned_ to`v0.4.7`
+    - [ ] `virtualenv` _planned_ to`v0.4.8`
+    - [ ] `poetry` _planned_ to`v0.4.9`
+### Planned To v0.5.0
+- [ ] Create project for pypi package
+    - [ ] `pip` _planned_ to`v0.4.0`
+    - [ ] `uv` _planned_ to`v0.4.0`
+    - [ ] `hatch` _planned_ to`v0.4.0`
+    - [ ] `virtualenv` _planned_ to`v0.4.0`
+    - [ ] `poetry` _planned_ to`v0.4.0`
