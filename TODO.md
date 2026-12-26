@@ -20,9 +20,9 @@
 - [ ] List dependencies of environment
     - [ ] `pip` _planned_ to`v0.3.10`
     - [ ] `uv` _planned_ to`_planned_ tov0.3.11`
-    - [ ] `hatch` _planned_ to`v0.3.11`
-    - [ ] `virtualenv` _planned_ to`v0.3.12`
-    - [ ] `poetry` _planned_ to`v0.3.13`
+    - [ ] `hatch` _planned_ to`v0.3.12`
+    - [ ] `virtualenv` _planned_ to`v0.3.13`
+    - [ ] `poetry` _planned_ to`v0.3.14`
 ### Planned To v0.4.0
 - [ ] Freeze dependencies in requirements file
     - [ ] `pip` _planned_ to`v0.4.0`
@@ -39,8 +39,8 @@
     - [ ] `poetry` _planned_ to`v0.4.9`
 ### Planned To v0.5.0
 - [ ] Create project for pypi package
-    - [ ] `pip` _planned_ to`v0.4.0`
-    - [ ] `uv` _planned_ to`v0.4.0`
-    - [ ] `hatch` _planned_ to`v0.4.0`
-    - [ ] `virtualenv` _planned_ to`v0.4.0`
-    - [ ] `poetry` _planned_ to`v0.4.0`
+    - [ ] `pip` _planned_ to`v0.5.0`
+    - [ ] `uv` _planned_ to`v0.5.1`
+    - [ ] `hatch` _planned_ to`v0.5.2`
+    - [ ] `virtualenv` _planned_ to`v0.5.3`
+    - [ ] `poetry` _planned_ to`v0.5.4`
