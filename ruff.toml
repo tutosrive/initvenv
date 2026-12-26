@@ -1,0 +1,76 @@
+fix = false
+line-length = 100
+target-version = "py315"
+exclude = ["third_party"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+skip-magic-trailing-comma = false
+
+[lint]
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?)|unused_.*|dummy_.*)$"
+logger-objects = ["logging"]
+task-tags = ["TODO", "FIXME"]
+
+select = [
+    "E",
+    "W",
+    "F",
+    "I",
+    "N",
+    "UP",
+    "B",
+    "SIM",
+    "RET",
+    "C4",
+    "C90",
+    "PIE",
+    "PL",     # Pylint completo: PLC, PLE, PLR y PLW (activa [lint.pylint])
+    "PERF",
+    "ARG",    # flake8-unused-arguments: detecta parámetros muertos
+    "PTH",
+    "FBT",
+    "EXE002",
+    "RUF",
+    "D",
+]
+
+ignore = [
+    "RUF012",
+    "E501",
+    "D100",
+    "D104",
+    "D105",
+    "D107",
+    "D206",
+    "D300",
+    "PLR2004",
+    "D102",
+    "D103",
+    "EXE002"
+]
+
+[lint.isort]
+force-single-line = false
+force-sort-within-sections = true
+order-by-type = false
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.pylint]
+max-args = 5
+max-branches = 10
+max-returns = 6
+max-locals = 12
+max-nested-blocks = 4
+max-statements = 40
+
+[lint.per-file-ignores]
+"tests/**/*.py" = ["D", "ARG", "PLR0913"]
+"**/test_*.py" = ["D", "ARG", "PLR0913"]

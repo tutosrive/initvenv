@@ -4,12 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "initvenv"
-version = "0.2.1.6"
-description = "Cross-language CLI tool written in C# to initialize Python virtual environments instantly with one command: 'initvenv'."
+version = "0.3.0"
+description = "CLI tool to initialize/manage Python virtual environments instantly with a catalog of commands"
 readme = { file = "README.md", content-type = "text/markdown", charset = "utf-8" }
 license = "GPL-3.0"
 authors = [{ name = "tutosrive", email = "tutosriveorg@gmail.com" }]
-maintainers = [{ name = "tutosrive", email = "tutosriveorg@gmail.com" }]
 
 keywords = [
     "initvenv",
@@ -21,10 +20,11 @@ keywords = [
     "venv-creator",
     "dev-automation",
     "fast-python-start",
-    "project-starter"
+    "project-starter",
+    "uv-commands"
 ]
 
-requires-python = ">=3.7"
+requires-python = ">=3.10"
 
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -32,7 +32,7 @@ classifiers = [
     "Topic :: Software Development :: Build Tools",
     "Topic :: Utilities",
     "Topic :: System :: Installation/Setup",
-    "Programming Language :: C#",
+    "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3",
     "Environment :: Console",
     "Operating System :: Microsoft :: Windows",
@@ -40,19 +40,21 @@ classifiers = [
     "Operating System :: MacOS :: MacOS X"
 ]
 
+[project.optional-dependencies]
+uv = ["uv==0.14.0"]
+hatch = ["hatch==1.18.2"]
+virtualenv = ["virtualenv==21.19.0"]
+poetry = ["poetry==2.5.3"]
+
 [project.urls]
-Homepage = "https://www.dev2forge.software/initvenv/"
-Repository = "https://github.com/Dev2Forge/initvenv"
-Issues = "https://github.com/Dev2Forge/initvenv/issues"
-Download = "https://sourceforge.net/projects/Init-Venv/"
-Source = "https://github.com/Dev2Forge/Init-Venv"
+Homepage = "https://initvenv.pages.dev"
+Repository = "https://github.com/tutosrive/initvenv"
+Issues = "https://github.com/tutosrive/initvenv/issues"
+Source = "https://github.com/tutosrive/initvenv"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 packages = { find = { where = ["src"] } }
 
-[tool.setuptools.package-data]
-initvenv = ["scripts/*"]
-
 [project.scripts]
-initvenv = "initvenv._launcher:main"
+initvenv = "initvenv:main"
