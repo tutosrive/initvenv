@@ -12,7 +12,6 @@ app: typer.Typer = typer.Typer(no_args_is_help=True)
 @dataclass(kw_only=True)
 class Controller:
     """Control Package Commands."""
-
     @staticmethod
     @app.command(name="create")
     @app.command(name="venv", hidden=True)
