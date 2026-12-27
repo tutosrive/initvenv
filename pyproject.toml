@@ -27,7 +27,7 @@ keywords = [
 dependencies = [
     "chromolog==0.2.5",
     "chromologger==0.3.1",
-    "typer==0.30.1"
+    "typer==0.30.1",
 ]
 
 requires-python = ">=3.11"
@@ -45,6 +45,9 @@ classifiers = [
     "Operating System :: POSIX :: Linux",
     "Operating System :: MacOS :: MacOS X"
 ]
+
+[dependency-groups]
+dev=["pyrefly>=0.60.0"]
 
 [project.optional-dependencies]
 uv = ["uv==0.14.0"]
