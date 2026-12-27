@@ -1,20 +1,24 @@
 import importlib.util as imp
 
 from initvenv.enums.env_types import EnvironmentType
+from initvenv.enums.messages import Messages
+from initvenv.logs import logger, sout
 
 
-def get_extra_environment_type():
+def get_package_manager_type() -> EnvironmentType:
     """Get the environment type installed (pip, uv, virtualenv, etc)."""
-    venv_type: EnvironmentType = EnvironmentType.PIP
+    __venv_type: EnvironmentType = EnvironmentType.PIP
     try:
         uv = imp.find_spec("uv")
         poetry = imp.find_spec("poetry")
         virtualenv = imp.find_spec("virtualenv")
         if uv:
-            venv_type = EnvironmentType.UV
+            __venv_type = EnvironmentType.UV
         elif poetry:
-            venv_type = EnvironmentType.POETRY
+            __venv_type = EnvironmentType.POETRY
         elif virtualenv:
-            venv_type = EnvironmentType.VIRTUALENV
-    except ModuleNotFoundError as e:
-        print(e)
+            __venv_type = EnvironmentType.VIRTUALENV
+    except ModuleNotFoundError:
+        logger.log(Messages.WARN_EXTRA_INSTALL)
+        sout.inf(Messages.BASE_ENVIRONMENT_TO_USE.replace("{pdm}", __venv_type))
+    return __venv_type

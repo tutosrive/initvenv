@@ -26,10 +26,11 @@ keywords = [
 
 dependencies = [
     "chromolog==0.2.5",
-    "chromologger==0.3.1"
+    "chromologger==0.3.1",
+    "typer==0.30.1"
 ]
 
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -62,4 +63,4 @@ package-dir = {"" = "src"}
 packages = { find = { where = ["src"] } }
 
 [project.scripts]
-initvenv = "initvenv:main"
+initvenv = "initvenv:app"
