@@ -1,3 +1,4 @@
-def main():
-    """Package execution."""
-    print("Init Venv")
+from initvenv.controllers.controller import app
+
+if __name__ == "__main__":
+    app()

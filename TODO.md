@@ -2,6 +2,10 @@
 
 ## Feature
 
+### Just Planned
+
+- [ ] Check if package name is available in [`PyPi`](https://pypi.org)
+
 ### Planned To v0.3.0
 - [ ] Initialize Virtual Environment and install requirements just one command (inivenv)
     - [ ] `pip` _planned_ to`v0.3.0`
