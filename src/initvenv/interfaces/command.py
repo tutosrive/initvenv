@@ -9,11 +9,11 @@ from initvenv.utils.os_utils import OsUtils
 class CommandI(ABC):
     """Interface for commands."""
     type_os: OsTypes = field(default_factory=OsUtils.get_os)
-    @property
-    def activate_venv(self) -> str: return "source" if self.type_os is not OsTypes.WINDOWS else ""
     @abstractclassmethod
-    def create_venv(cls) -> str: pass
+    def exe_command_with_venv(cls, root_venv_path: str) -> list[str]: pass
     @abstractclassmethod
-    def install_dependencies(cls) -> str: pass
+    def create_venv(cls) -> list[str]: pass
     @abstractclassmethod
-    def sync_dependencies(cls) -> str: pass
+    def install_dependencies(cls, root_venv_path: str) -> list[str]: pass
+    @abstractclassmethod
+    def sync_dependencies(cls, root_venv_path: str) -> list[str]: pass
