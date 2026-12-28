@@ -1,4 +1,4 @@
-from initvenv.controllers.controller import app
+from initvenv.controllers.pipc.controller import app
 
 if __name__ == "__main__":
     app()
