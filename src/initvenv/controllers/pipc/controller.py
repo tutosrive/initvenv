@@ -12,10 +12,10 @@ from initvenv.enums.messages import Messages
 from initvenv.interfaces.controller import ControllerI
 from initvenv.logs import sout
 from initvenv.utils.utils import Utils
-from initvenv.utils.validators import check_basic_files
+from initvenv.utils.validators import validator
 
 app: typer.Typer = typer.Typer(no_args_is_help=True)
-check_basic_files()
+validator.validate()
 
 
 @dataclass(kw_only=True)
@@ -28,14 +28,14 @@ class PipController(ControllerI):
     @app.command(name="new", hidden=True)
     @app.command(name="c", hidden=True)
     @app.command(name=".", hidden=True)
-    def create_venv(name: Annotated[str, typer.Argument()] = DefaultOptions.VENV_NAME) -> bool:
+    def create_venv(name: Annotated[str, typer.Argument()] = DefaultOptions.VENV_NAME, *, complete_workflow: Annotated[bool, typer.Option(..., "--complete", "--cw", "--c", "--a")] = True) -> bool:
         """Create the virtual environment.
 
         Added in v0.3.0
         """
         sout.inf(Messages.RUNNING_CREATE_COMMAND_START.format(envtype=env_runner_type))  # type: ignore
         __res: bool = service.run_command(command=commands.create_venv(), options=[name])
-        if __res:
+        if __res and complete_workflow:
             __req_file: Path = Path(DefaultOptions.REQUIREMENTS_FILE_PIP)
             Utils.save_env_name(name)
             PipController.install(__req_file)
