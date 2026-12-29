@@ -1,0 +1,11 @@
+{
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.typeCheckingMode": "strict",
+    "python.analysis.languageServerMode": "full",
+    "python.analysis.generateWithTypeAnnotation": true,
+    "python.analysis.indexing": true,
+    "python.analysis.renameInDocstrings": true,
+    "python.analysis.inlayHints.variableTypes": true,
+    "python.analysis.autoSearchPaths": true,
+    "vsintellicode.python.completionsEnabled": true,
+}
