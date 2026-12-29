@@ -1,5 +1,5 @@
-from chromolog import Print
-from chromologger import Logger
+from chromolog import Print  # type: ignore
+from chromologger import Logger  # type: ignore
 
-logger: Logger = Logger(log_file_name="./logg.log", is_debug=False)
+logger: Logger = Logger(is_debug=True)
 sout: Print = Print()

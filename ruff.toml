@@ -1,5 +1,5 @@
-fix = false
-line-length = 100
+fix = true
+line-length = 300
 target-version = "py315"
 exclude = ["third_party"]
 
@@ -53,7 +53,7 @@ ignore = [
 ]
 
 [lint.isort]
-force-single-line = false
+force-single-line = true
 force-sort-within-sections = true
 order-by-type = false
 

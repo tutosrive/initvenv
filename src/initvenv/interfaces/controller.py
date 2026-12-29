@@ -1,4 +1,5 @@
-from abc import ABC, abstractmethod
+from abc import ABC
+from abc import abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -6,16 +7,19 @@ import typer
 
 app: typer.Typer = typer.Typer(no_args_is_help=True)
 
+
 @dataclass(kw_only=True)
 class ControllerI(ABC):
     """Interface for controller enviornment manager."""
+
     @staticmethod
     @abstractmethod
-    def create_venv(name: str, complete_workflow: bool) -> bool:
+    def create_venv(name: str, *, complete_workflow: bool) -> bool:
         """Create the virtual environment.
 
         Added in v0.3.0
         """
+        raise NotImplementedError
 
     @staticmethod
     @abstractmethod
@@ -24,6 +28,7 @@ class ControllerI(ABC):
 
         Added in v0.3.0
         """
+        raise NotImplementedError
 
     @staticmethod
     @abstractmethod
@@ -32,6 +37,7 @@ class ControllerI(ABC):
 
         Added in v0.3.0
         """
+        raise NotImplementedError
 
     @staticmethod
     @abstractmethod
@@ -40,6 +46,7 @@ class ControllerI(ABC):
 
         Feature in v0.3.5
         """
+        raise NotImplementedError
 
     @staticmethod
     @abstractmethod
@@ -48,6 +55,7 @@ class ControllerI(ABC):
 
         Feature in v0.3.10
         """
+        raise NotImplementedError
 
     @staticmethod
     @abstractmethod
@@ -56,6 +64,7 @@ class ControllerI(ABC):
 
         Feature in v0.4.0
         """
+        raise NotImplementedError
 
     @staticmethod
     @abstractmethod
@@ -64,6 +73,7 @@ class ControllerI(ABC):
 
         Feature in v0.4.5
         """
+        raise NotImplementedError
 
     @staticmethod
     @abstractmethod
@@ -72,6 +82,7 @@ class ControllerI(ABC):
 
         Feature in v0.5.0
         """
+        raise NotImplementedError
 
     @staticmethod
     @abstractmethod
@@ -80,3 +91,4 @@ class ControllerI(ABC):
 
         Feature
         """
+        raise NotImplementedError
