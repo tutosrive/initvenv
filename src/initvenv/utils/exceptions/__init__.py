@@ -19,6 +19,13 @@ class PipNotFoundError(FileNotFoundError):
         return 'The current venv haven\'t the "pip" executable'
 
 
+class PipxNotFoundError(FileNotFoundError):
+    """Pipx executable was not found in system PATH."""
+
+    def __str__(self) -> str:
+        return 'The current system haven\'t the "pipx" executable'
+
+
 class PythonNotFoundError(FileNotFoundError):
     """Python executable was not found in current venv."""
 

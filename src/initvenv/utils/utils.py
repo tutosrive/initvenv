@@ -7,12 +7,12 @@ from typing import Self
 
 from chromologger import LogType  # type: ignore
 
+from initvenv.configs import config_file_path
 from initvenv.enums.default_options import DefaultOptions
 from initvenv.enums.messages import Messages
-from initvenv.logs import logger
 from initvenv.logs import sout
-
-config_file_path: str = "./configs/venv.json"
+from initvenv.utils.os_utils import OsTypes
+from initvenv.utils.os_utils import OsUtils
 
 
 @dataclass(kw_only=True)
@@ -44,42 +44,48 @@ class Utils:
         __logger(__msg)
 
     @staticmethod
-    def save_env_name(name: str) -> None:
-        __data = {}
-        with Path(config_file_path).open() as file:
+    def save_venv_key(*, value: str, key: str) -> None:
+        __data: dict[Any, Any] = {}
+        __name_absolute: str = Path(value).absolute().__str__()
+        with config_file_path.open() as file:
             __data = json.load(file)
-        if not __data["name"]:
-            __data["name"] = name
-        with Path(config_file_path).open(mode="w") as file:
+        print(__data.get(key))
+        print(__name_absolute)
+        if not __data.get(key) or __data.get(key) != __name_absolute:
+            __data[key] = __name_absolute
+        with config_file_path.open(mode="w") as file:
             json.dump(obj=__data, fp=file)
+
+    @staticmethod
+    def save_venv_config(*, name: str) -> None:
+        __pattern_pip: str = DefaultOptions.VENV_PIP_PATH_POSIX if OsUtils.get_os() is not OsTypes.WINDOWS else DefaultOptions.VENV_PIP_PATH_WINDOWS
+        __pattern_python: str = DefaultOptions.VENV_PYTHON_PATH_POSIX if OsUtils.get_os() is not OsTypes.WINDOWS else DefaultOptions.VENV_PYTHON_PATH_WINDOWS
+        __pip: Path | None = Utils.find_first_file_or_none(pattern=__pattern_pip.replace("*", name))
+        __python: Path | None = Utils.find_first_file_or_none(pattern=__pattern_python.replace("*", name))
+        __venv: str = Path(name).absolute().__str__()
+        if __pip:
+            Utils.save_venv_key(value=__pip.absolute().__str__(), key="pip")
+        if __python:
+            Utils.save_venv_key(value=__python.absolute().__str__(), key="python")
+        if __venv:
+            Utils.save_venv_key(value=__venv, key="name")
 
     @staticmethod
     def get_venv_name() -> str:
         __name: str = DefaultOptions.VENV_NAME
-        __path: Path = Path(config_file_path)
-        if __path.exists():
-            with __path.open(encoding="utf-8") as file:
-                __data = json.load(fp=file)
-                __name = __data["name"]
+        with config_file_path.open(encoding="utf-8") as file:
+            __data: dict[str, Any] = json.load(fp=file)
+            __tmp: str | None = __data.get("name")
+            if __tmp:
+                __name = __tmp
         return __name
 
     @staticmethod
-    def check_venv_exists(name: str) -> bool:
-        # if Path(name)
-        return True
-
-    @staticmethod
     def find_first_file_or_none(pattern: str, base_path: str = ".") -> Path | None:
-        return next(Path(base_path).rglob(pattern=pattern), None)
+        return next(Path(base_path).glob(pattern=pattern), None)
 
     @staticmethod
     def dict_update_keys_values_if_old(old: dict[Any, Any], new: dict[Any, Any]) -> None:
         for key in old:
             if new.get(key) and new.get(key) == new.get(key):
                 new.pop(key)
-
-    @staticmethod
-    def handler_catcho_for_validator(msg: str, e: Exception | None, *args, **kwargs) -> None:  # type: ignore # noqa: ARG004
-        if e:
-            logger.log_e(e)
-        sout.warn_bg(msg)  # type: ignore

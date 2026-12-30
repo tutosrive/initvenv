@@ -1,5 +1,7 @@
-from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
+from abc import ABC
+from abc import abstractmethod
+from dataclasses import dataclass
+from dataclasses import field
 
 from initvenv.enums.os_types import OsTypes
 from initvenv.utils.os_utils import OsUtils
@@ -13,17 +15,12 @@ class CommandI(ABC):
 
     @classmethod
     @abstractmethod
-    def exe_command_with_venv(cls, root_venv_path: str) -> list[str]:
-        raise NotImplementedError()
-
-    @classmethod
-    @abstractmethod
     def create_venv(cls) -> list[str]:
         raise NotImplementedError()
 
     @classmethod
     @abstractmethod
-    def install_dependencies(cls, root_venv_path: str) -> list[str]:
+    def install_dependencies(cls) -> list[str]:
         raise NotImplementedError()
 
     @classmethod
