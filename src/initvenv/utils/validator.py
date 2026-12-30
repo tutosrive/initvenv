@@ -32,16 +32,16 @@ class Validator:
 
     def __init__(self) -> None:
         # config_file_path: Path = Path(__file__).resolve().parent.parent / "configs" / DefaultOptions.INTERNAL_CONFIG_FILE_NAME
-        self.__python_name: str = DefaultOptions.VENV_PYTHON_PATH_POSIX if OsUtils.get_os() != OsTypes.WINDOWS else DefaultOptions.VENV_PYTHON_PATH_WINDOWS
-        self.__pip_name: str = DefaultOptions.VENV_PIP_PATH_POSIX if OsUtils.get_os() != OsTypes.WINDOWS else DefaultOptions.VENV_PYTHON_PATH_WINDOWS
+        self.__python_name: str = DefaultOptions.MATCH_VENV_PYTHON_PATH_POSIX if OsUtils.get_os() != OsTypes.WINDOWS else DefaultOptions.MATCH_VENV_PYTHON_PATH_WINDOWS
+        self.__pip_name: str = DefaultOptions.MATCH_VENV_PIP_PATH_POSIX if OsUtils.get_os() != OsTypes.WINDOWS else DefaultOptions.MATCH_VENV_PYTHON_PATH_WINDOWS
         self.__python_executable: Path | None = Utils.find_first_file_or_none(self.__python_name)
         self.__pip_executable: Path | None = Utils.find_first_file_or_none(self.__pip_name)
-        self.__old_venv: Path | None = Utils.find_first_file_or_none(DefaultOptions.VENV_NAME)
+        self.__old_venv: Path | None = Utils.find_first_file_or_none(DefaultOptions.RELATIVE_VENV_NAME)
         self.__default_config_pip_file: tuple[Path, type[FileConfigNotExistsError], Messages] = (config_file_path, FileConfigNotExistsError, Messages.ERROR_MISSING_INTERNAL_CONFIG)
         self.__default_venv_path: tuple[Path | None, type[NeedCreateNewVenvError], Messages] = (self.__old_venv, NeedCreateNewVenvError, Messages.ERROR_MISSING_VENV)
         self.__default_venv_python_path: tuple[Path | None, type[PythonNotFoundError], Messages] = (self.__python_executable, PythonNotFoundError, Messages.ERROR_MISSING_PYTHON_EXECUTABLE)
         self.__default_venv_pip_path: tuple[Path | None, type[PipNotFoundError], Messages] = (self.__pip_executable, PipNotFoundError, Messages.ERROR_MISSING_PIP_EXECUTABLE)
-        self.__default_req_file: tuple[Path, type[RequirementsFileNotFoundError], Messages] = (Path(DefaultOptions.REQUIREMENTS_FILE_PIP), RequirementsFileNotFoundError, Messages.ERROR_MISSING_PIP_REQUIREMENTS)
+        self.__default_req_file: tuple[Path, type[RequirementsFileNotFoundError], Messages] = (Path(DefaultOptions.RELATIVE_REQUIREMENTS_FILE_PIP), RequirementsFileNotFoundError, Messages.ERROR_MISSING_PIP_REQUIREMENTS)
         self.__defaults: list[tuple[Path | None, type[Exception], Messages]] = [self.__default_config_pip_file, self.__default_venv_path, self.__default_venv_python_path, self.__default_venv_pip_path, self.__default_req_file]
 
     @manual_catcho(handler=handler_catcho_for_validator)  # type: ignore

@@ -34,7 +34,7 @@ class OsUtils:
 
     @staticmethod
     def get_os_python() -> str:
-        return DefaultOptions.VENV_PYTHON_GENERAL_NAME_POSIX.value if OsUtils.get_os() is not OsTypes.WINDOWS else DefaultOptions.VENV_PYTHON_GENERAL_NAME_WINDOWS.value
+        return DefaultOptions.GENERAL_VENV_PYTHON_NAME_POSIX.value if OsUtils.get_os() is not OsTypes.WINDOWS else DefaultOptions.GENERAL_VENV_PYTHON_NAME_WINDOWS.value
 
     @staticmethod
     def get_os_pipx() -> str:
