@@ -57,8 +57,8 @@ class PipController(ControllerI):
     def install(
         file: Annotated[
             Path,
-            typer.Option(DefaultOptions.RELATIVE_REQUIREMENTS_FILE_PIP, "--r", "--f", "--file", exists=True),
-        ],
+            typer.Argument(exists=True),
+        ] = Path(DefaultOptions.RELATIVE_REQUIREMENTS_FILE_PIP),
     ) -> bool:
         """Install virtual environment dependencies.
 
