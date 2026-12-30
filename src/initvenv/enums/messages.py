@@ -18,7 +18,8 @@ class Messages(StrEnum):
     ERROR_MISSING_PIP_REQUIREMENTS = "[DEBUG] Missing requirements file into the current path."
     GOODBYE = "[DEBUG] [{logtype}] Execution finished when tries execute the command: {cmd}"
     RUNNING_CREATE_COMMAND_START = "[DEBUG] Initializing the Virtual Environment with {envtype}"
-    RUNNING_CREATE_COMMAND_END = '[ DEBUG] The Virtual Environment initialization ends successfully. By "{envtype}"'
+    RUNNING_CREATE_COMMAND_END_POSIX = '[ DEBUG] The Virtual Environment initialization ends successfully. By "{envtype}"\n\nType: "source {name}/bin/activate" to activate.'
+    RUNNING_CREATE_COMMAND_END_WINDOWS = '[ DEBUG] The Virtual Environment initialization ends successfully. By "{envtype}"\n\nType: "source {name}/Scripts/activate" to activate.'
     RUNNING_CREATE_COMMAND_END_ERROR = '[DEBUG] The Virtual Environment initialization ends with errors. By "{envtype}"'
     RUNNING_CREATE_COMMAND_END_MIDDLE_ERROR = '[DEBUG] The initialization of the virtual environment ended, the virtual environment was created but there were errors when installing the dependencies. By "{envtype}"'
     RUNNING_ACTIVATE_COMMAND_START = '[DEBUG] Activating the Virtual Environment. By "{envtype}"'

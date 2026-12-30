@@ -13,6 +13,7 @@ from initvenv.enums.messages import Messages
 from initvenv.interfaces.controller import CommandType
 from initvenv.interfaces.controller import ControllerI
 from initvenv.logs import sout
+from initvenv.utils.os_utils import OsTypes
 from initvenv.utils.os_utils import OsUtils
 from initvenv.utils.utils import Utils
 from initvenv.utils.validator import validator
@@ -40,10 +41,14 @@ class PipController(ControllerI):
         __res: bool = PipController.__exe_command_with_venv(cmd=commands.create_venv(), cmd_type=CommandType.PYTHON, options=[name], general=True)
         if __res and complete_workflow:
             Utils.save_venv_config(name=name)
-            __req_file: Path = Path(__name__) / Path(Utils.get_venv_name()).parent / DefaultOptions.RELATIVE_REQUIREMENTS_FILE_PIP
+            __venv_path: Path = Path(Utils.get_venv_name())
+            __req_file: Path = Path(__name__) / __venv_path.parent / DefaultOptions.RELATIVE_REQUIREMENTS_FILE_PIP
             __install_res: bool = PipController.install(__req_file.resolve().absolute())
             if __install_res:
-                sout.suc(Messages.RUNNING_CREATE_COMMAND_END.format(envtype=env_runner_type))  # type: ignore
+                if OsUtils.get_os() is not OsTypes.WINDOWS:
+                    sout.suc(Messages.RUNNING_CREATE_COMMAND_END_POSIX.format(envtype=env_runner_type, name=__venv_path.name))  # type: ignore
+                else:
+                    sout.suc(Messages.RUNNING_CREATE_COMMAND_END_WINDOWS.format(envtype=env_runner_type, name=__venv_path.name))  # type: ignore
                 return True
             sout.err(Messages.RUNNING_CREATE_COMMAND_END_MIDDLE_ERROR.format(envtype=env_runner_type))  # type: ignore
             return False
