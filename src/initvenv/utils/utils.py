@@ -58,8 +58,8 @@ class Utils:
 
     @staticmethod
     def save_venv_config(*, name: str) -> None:
-        __pattern_pip: str = DefaultOptions.VENV_PIP_PATH_POSIX if OsUtils.get_os() is not OsTypes.WINDOWS else DefaultOptions.VENV_PIP_PATH_WINDOWS
-        __pattern_python: str = DefaultOptions.VENV_PYTHON_PATH_POSIX if OsUtils.get_os() is not OsTypes.WINDOWS else DefaultOptions.VENV_PYTHON_PATH_WINDOWS
+        __pattern_pip: str = DefaultOptions.MATCH_VENV_PIP_PATH_POSIX if OsUtils.get_os() is not OsTypes.WINDOWS else DefaultOptions.MATCH_VENV_PIP_PATH_WINDOWS
+        __pattern_python: str = DefaultOptions.MATCH_VENV_PYTHON_PATH_POSIX if OsUtils.get_os() is not OsTypes.WINDOWS else DefaultOptions.MATCH_VENV_PYTHON_PATH_WINDOWS
         __pip: Path | None = Utils.find_first_file_or_none(pattern=__pattern_pip.replace("*", name))
         __python: Path | None = Utils.find_first_file_or_none(pattern=__pattern_python.replace("*", name))
         __venv: str = Path(name).absolute().__str__()
@@ -72,7 +72,7 @@ class Utils:
 
     @staticmethod
     def get_venv_name() -> str:
-        __name: str = DefaultOptions.VENV_NAME
+        __name: str = DefaultOptions.RELATIVE_VENV_NAME
         with config_file_path.open(encoding="utf-8") as file:
             __data: dict[str, Any] = json.load(fp=file)
             __tmp: str | None = __data.get("name")

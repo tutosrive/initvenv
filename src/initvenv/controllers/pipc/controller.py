@@ -31,7 +31,7 @@ class PipController(ControllerI):
     @app.command(name="new", hidden=True)
     @app.command(name="c", hidden=True)
     @app.command(name=".", hidden=True)
-    def create_venv(name: Annotated[str, typer.Argument()] = DefaultOptions.VENV_NAME, *, complete_workflow: Annotated[bool, typer.Option(..., "--complete", "--cw", "--c", "--a")] = True) -> bool:
+    def create_venv(name: Annotated[str, typer.Argument()] = DefaultOptions.RELATIVE_VENV_NAME, *, complete_workflow: Annotated[bool, typer.Option(..., "--complete", "--cw", "--c", "--a")] = True) -> bool:
         """Create the virtual environment.
 
         Added in v0.3.0
@@ -40,7 +40,7 @@ class PipController(ControllerI):
         __res: bool = PipController.__exe_command_with_venv(cmd=commands.create_venv(), cmd_type=CommandType.PYTHON, options=[name], general=True)
         if __res and complete_workflow:
             Utils.save_venv_config(name=name)
-            __req_file: Path = Path(__name__) / Path(Utils.get_venv_name()).parent / DefaultOptions.REQUIREMENTS_FILE_PIP
+            __req_file: Path = Path(__name__) / Path(Utils.get_venv_name()).parent / DefaultOptions.RELATIVE_REQUIREMENTS_FILE_PIP
             __install_res: bool = PipController.install(__req_file.resolve().absolute())
             if __install_res:
                 sout.suc(Messages.RUNNING_CREATE_COMMAND_END.format(envtype=env_runner_type))  # type: ignore
@@ -57,7 +57,7 @@ class PipController(ControllerI):
     def install(
         file: Annotated[
             Path,
-            typer.Option(DefaultOptions.REQUIREMENTS_FILE_PIP, "--r", "--f", "--file", exists=True),
+            typer.Option(DefaultOptions.RELATIVE_REQUIREMENTS_FILE_PIP, "--r", "--f", "--file", exists=True),
         ],
     ) -> bool:
         """Install virtual environment dependencies.

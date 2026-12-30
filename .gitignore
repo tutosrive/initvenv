@@ -1,6 +1,7 @@
 # Created by https://www.toptal.com/developers/gitignore/api/python,visualstudiocode,git
 # Edit at https://www.toptal.com/developers/gitignore?templates=python,visualstudiocode,git
-
+src/**/*.json
+src/**/*.log
 ### Git ###
 # Created by git for backups. To disable backups in Git:
 # $ git config --global mergetool.keepBackup false
