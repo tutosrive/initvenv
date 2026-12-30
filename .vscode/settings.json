@@ -8,4 +8,21 @@
     "python.analysis.inlayHints.variableTypes": true,
     "python.analysis.autoSearchPaths": true,
     "vsintellicode.python.completionsEnabled": true,
+    "python.analysis.exclude": [
+        "**/build/**",
+        "**/dist/**",
+        "**/*.egg-info/**",
+        "**/.venv",
+        "**/__pycache__"
+    ],
+    "python.analysis.extraPaths": [
+        "./src"
+    ],
+    "python.analysis.packageIndexDepths": [
+        {
+            "name": "initvenv",
+            "depth": 5,
+            "includeAllSymbols": true
+        }
+    ],
 }

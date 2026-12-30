@@ -1,11 +1,20 @@
 from abc import ABC
 from abc import abstractmethod
 from dataclasses import dataclass
+from enum import StrEnum
 from pathlib import Path
+from typing import Any
 
 import typer
 
 app: typer.Typer = typer.Typer(no_args_is_help=True)
+
+
+class CommandType(StrEnum):
+    """The command type enum."""
+
+    PIP = "pip"
+    PYTHON = "python"
 
 
 @dataclass(kw_only=True)
@@ -23,7 +32,7 @@ class ControllerI(ABC):
 
     @staticmethod
     @abstractmethod
-    def exe_command_with_venv(name: str, complete_workflow: bool) -> bool:
+    def __exe_command_with_venv(*, cmd: list[str], cmd_type: CommandType, options: list[Any], general: bool) -> bool:
         """Activate virtual environment.
 
         Added in v0.3.0
@@ -32,7 +41,7 @@ class ControllerI(ABC):
 
     @staticmethod
     @abstractmethod
-    def install(file: Path, complete_workflow: bool) -> bool:
+    def install(file: Path) -> bool:
         """Install virtual environment dependencies.
 
         Added in v0.3.0

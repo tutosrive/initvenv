@@ -1,23 +1,24 @@
 from dataclasses import dataclass
 
-from initvenv.enums.os_types import OsTypes
 from initvenv.interfaces.command import CommandI
 
 
 @dataclass(kw_only=True)
 class PipCommands(CommandI):
     """Pip commands."""
-    @classmethod
-    def sync_dependencies(cls, root_venv_path: str) -> list[str]: pass
 
     @classmethod
-    def create_venv(cls): return ["python3", "-m", "venv"]
+    def sync_dependencies(cls, root_venv_path: str) -> list[str]:
+        return []
 
     @classmethod
-    def exe_command_with_venv(cls, root_venv_path: str) -> list[str]: return [f"{root_venv_path}/bin/python"] if cls.type_os!=OsTypes.WINDOWS else [f"{root_venv_path}/scripts/python.exe"]
+    def create_venv(cls) -> list[str]:
+        return ["-m", "venv"]
 
     @classmethod
-    def install_dependencies(cls, root_venv_path: str):return [f"{root_venv_path}/bin/pip", "install"]
+    def install_dependencies(cls) -> list[str]:
+        return ["install"]
+
 
 # class UVCommands(CommandI):
 #     """UV commands."""
