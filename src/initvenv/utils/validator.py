@@ -3,13 +3,13 @@ from pathlib import Path
 from typing import Any
 
 from catcho import manual_catcho  # type: ignore
+from rich import print
 
 from initvenv.configs import config_file_path
 from initvenv.enums.default_options import DefaultOptions
 from initvenv.enums.messages import Messages
 from initvenv.enums.os_types import OsTypes
 from initvenv.logs import logger
-from initvenv.logs import sout
 from initvenv.utils.exceptions import FileConfigNotExistsError
 from initvenv.utils.exceptions import NeedCreateNewVenvError
 from initvenv.utils.exceptions import PipNotFoundError
@@ -24,7 +24,7 @@ __msg_handler: Messages = Messages.ERROR_MISSING_SOMETHING_GENERIC
 def handler_catcho_for_validator(e: Exception | None, *args, **kwargs) -> None:  # type: ignore
     if e:
         logger.log_e(e)
-    sout.warn_bg(__msg_handler)  # type: ignore
+    print(__msg_handler)  # type: ignore
 
 
 class Validator:

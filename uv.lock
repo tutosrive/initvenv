@@ -775,7 +775,6 @@ version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "catcho" },
-    { name = "chromolog" },
     { name = "chromologger" },
     { name = "typer" },
 ]
@@ -797,7 +796,6 @@ virtualenv = [
 [package.metadata]
 requires-dist = [
     { name = "catcho", specifier = "==0.2.0" },
-    { name = "chromolog", specifier = "==0.2.5" },
     { name = "chromologger", specifier = "==0.3.1" },
     { name = "hatch", marker = "extra == 'hatch'", specifier = "==1.18.2" },
     { name = "poetry", marker = "extra == 'poetry'", specifier = "==2.5.3" },
