@@ -58,7 +58,7 @@ class RunnerService:
         try:
             __venv_path: Path = Path(venv_name)
             __venv_path_parent: str = __venv_path.parent.__str__()
-            __simple_name: str = __venv_path.resolve().absolute().name
+            __simple_name: str = __venv_path.name
             __bin: Path = __venv_path / ("bin" if OsUtils.get_os() is not OsTypes.WINDOWS else "Scripts")
             __bin_path: str = __bin.resolve().absolute().__str__()
             __env: dict[str, str] = os.environ.copy()
