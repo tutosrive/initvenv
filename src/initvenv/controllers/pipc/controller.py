@@ -33,17 +33,25 @@ class PipController(ControllerI):
     @app.command(name="new", hidden=True)
     @app.command(name="c", hidden=True)
     @app.command(name=".", hidden=True)
-    def create_venv(name: Annotated[str, typer.Argument()] = DefaultOptions.RELATIVE_VENV_NAME, *, complete_workflow: Annotated[bool, typer.Option(..., "--complete", "--cw", "--c", "--a")] = True) -> bool:
+    def create_venv(name: Annotated[str, typer.Argument()] = DefaultOptions.RELATIVE_VENV_NAME, *, complete_workflow: Annotated[bool, typer.Option(..., "--complete-workflow/--no-complete-workflow", "--cw/--no-cw")] = True) -> bool:
         """Create the virtual environment.
 
         Added in v0.3.0
         """
+        # TODO: Exit with code=0 when a virtual environment with the same name exists
         print(Messages.RUNNING_CREATE_COMMAND_START.format(envtype=env_runner_type))  # type: ignore
         __ok: bool = False
         __res: bool = PipController.__exe_command_with_venv(cmd_name=CommandName.PIP_CREATE_VENV, cmd=commands.create_venv(), cmd_type=CommandType.PYTHON, options=[name], general=True)
-        if __res and complete_workflow:
+        if __res:
             Utils.save_venv_config(name=name)
             __venv_path: Path = Path(Utils.get_venv_name())
+            # TODO: This is a provisional logic, to better
+            if not complete_workflow:
+                if OsUtils.get_os() is not OsTypes.WINDOWS:
+                    print(Messages.RUNNING_CREATE_COMMAND_END_POSIX.format(envtype=env_runner_type, name=__venv_path.name))  # type: ignore
+                else:
+                    print(Messages.RUNNING_CREATE_COMMAND_END_WINDOWS.format(envtype=env_runner_type, name=__venv_path.name))  # type: ignore
+                return True
             __req_file: Path = Path(__name__) / __venv_path.parent / DefaultOptions.RELATIVE_REQUIREMENTS_FILE_PIP
             __install_res: bool = PipController.install(__req_file.resolve().absolute())
             if __install_res:
@@ -76,12 +84,7 @@ class PipController(ControllerI):
     @app.command(name="install")
     @app.command(name="add", hidden=True)
     @app.command(name="i", hidden=True)
-    def install(
-        file: Annotated[
-            Path,
-            typer.Argument(exists=True),
-        ] = Path(DefaultOptions.RELATIVE_REQUIREMENTS_FILE_PIP),
-    ) -> bool:
+    def install(file: Annotated[Path, typer.Argument(exists=True)] = Path(DefaultOptions.RELATIVE_REQUIREMENTS_FILE_PIP), *, complete_workflow: Annotated[bool, typer.Option(..., "--complete-workflow/--no-complete-workflow", "--cw/--no-cw")] = False) -> bool:
         """Install virtual environment dependencies.
 
         Added in v0.3.0
@@ -90,6 +93,8 @@ class PipController(ControllerI):
         __res: bool = PipController.__exe_command_with_venv(cmd_name=CommandName.PIP_INSTALL, cmd=commands.install_dependencies(), options=["-r", file.__str__()])
         if __res:
             print(Messages.RUNNING_INSTALL_COMMAND_END.format(envtype=env_runner_type))  # type: ignore
+            if complete_workflow:
+                PipController.activate()
             return True
         print(Messages.RUNNING_INSTALL_COMMAND_END_ERROR.format(envtype=env_runner_type))  # type: ignore
         return False
