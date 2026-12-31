@@ -13,6 +13,8 @@ from catcho import manual_catcho  # type: ignore
 from chromologger import LogType  # type: ignore
 from rich import print
 
+from initvenv.enums.env_types import EnvironmentType
+from initvenv.enums.messages import Messages
 from initvenv.logs import logger
 from initvenv.utils.os_utils import OsTypes
 from initvenv.utils.os_utils import OsUtils
@@ -20,11 +22,10 @@ from initvenv.utils.utils import Utils
 
 
 def catcho_handler_in_runner(e: Exception | None, *args: str, **kwargs: Any) -> Any | None:
-    __complete_cmd: str = f"{Utils.join_list_str(kwargs['command'])} {Utils.join_list_str(kwargs['options'])}"
     __log_type: LogType = LogType.SUCCESS
     if e:
         if isinstance(e, CalledProcessError):
-            print(str(e.stderr).replace("\n", ""))  # type: ignore
+            print(str(f"[red]{e.stderr}[/red]").replace("\n", "").replace("ERROR", "[ERROR]").replace(":", "", 1))  # type: ignore
         if isinstance(e, (SubprocessError, ValueError, OSError, CalledProcessError, ChildProcessError)):
             __log_type = LogType.ERROR
         elif isinstance(e, (ArgumentError, KeyError)):
@@ -49,9 +50,11 @@ class RunnerService:
         __result: CompletedProcess[str] | None = self.__run()
         if not __result or __result.returncode != 0:
             __ok = False
+        if __result and __result.stdout:
+            print(__result.stdout)
         return __ok
 
-    def activate_environment(self, venv_name: str) -> bool:
+    def activate_environment(self, venv_name: str, env_runner_type: EnvironmentType) -> bool:
         try:
             __venv_path: Path = Path(venv_name)
             __venv_path_parent: str = __venv_path.parent.__str__()
@@ -65,6 +68,7 @@ class RunnerService:
             if __env.get("PYTHONHOME"):
                 __env.pop("PYTHONHOME")
             __shell: str = __env.get("SHELL", OsUtils.get_os_shell())
+            print(Messages.RUNNING_ACTIVATE_COMMAND_END.format(envtype=env_runner_type))
             os.execvpe(__shell, [__shell, "--norc"], __env)
         except FileNotFoundError:
             return False

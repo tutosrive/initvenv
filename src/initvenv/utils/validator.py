@@ -31,7 +31,6 @@ class Validator:
     """Validate data and files paths."""
 
     def __init__(self) -> None:
-        # config_file_path: Path = Path(__file__).resolve().parent.parent / "configs" / DefaultOptions.INTERNAL_CONFIG_FILE_NAME
         self.__python_name: str = DefaultOptions.MATCH_VENV_PYTHON_PATH_POSIX if OsUtils.get_os() != OsTypes.WINDOWS else DefaultOptions.MATCH_VENV_PYTHON_PATH_WINDOWS
         self.__pip_name: str = DefaultOptions.MATCH_VENV_PIP_PATH_POSIX if OsUtils.get_os() != OsTypes.WINDOWS else DefaultOptions.MATCH_VENV_PYTHON_PATH_WINDOWS
         self.__python_executable: Path | None = Utils.find_first_file_or_none(self.__python_name)
