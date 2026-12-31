@@ -1,14 +1,20 @@
+> [!IMPORTANT]
+> Installing `initvenv` with `pipx` is recommended so it is available globally without reinstalling it in every virtual environment.
+
+```shell
+pipx install initvenv
+```
+
 <h1 align="center">InitVenv <sub><sub><small><small>pypi version</small></small></sub></sub></h1>
 
 <div align="center">
-  <a href="https://github.com/tutosrive/Init-Venv/"><img src="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@dd775fc24cf6c63171b85694bd0b7d567f055676/tutosrive/InitVenv/icon.ico" width="200"></a>
+  <a href="https://github.com/tutosrive/initvenv/"><img src="https://cdn.jsdelivr.net/gh/tutosrive/images-projects-srm-trg@main/dev2forge/InitVenv/InitVenv-logo.svg" width="200"></a>
 </div>
 
 <a href="https://github.com/tutosrive"><img alt="Static Badge" src="https://img.shields.io/badge/author-tutosrive-black?style=plastic"></a>
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/initvenv?period=total&units=NONE&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/initvenv)
 <img alt="PyPI - Downloads" src="https://img.shields.io/pypi/dm/initvenv?label=pypi-dm">
 <img alt="PyPI - License" src="https://img.shields.io/pypi/l/initvenv">
-<img alt="SourceForge Downloads" src="https://img.shields.io/sourceforge/dt/init-venv?label=sourceforge.net">
 <img alt="PyPI - Version" src="https://img.shields.io/pypi/v/initvenv">
 <img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/initvenv">
 <img alt="PyPI - Format" src="https://img.shields.io/pypi/format/initvenv">
@@ -20,15 +26,8 @@
 > [!NOTE]
 > `initvenv` is currently tested only on **Linux**. However, cross-platform code is already implemented for **Linux**, **macOS (Darwin)**, and **Windows**, so it should work on all three systems. If you run into any bugs or unexpected behavior on macOS or Windows, please open an issue with the details so it can be addressed.
 
-> [!IMPORTANT]
-> Installing `initvenv` with `pipx` is recommended so it is available globally without reinstalling it in every virtual environment.
-
 > [!NOTE]
 > Current release and planned features: [v0.3.0](https://github.com/tutosrive/initvenv/blob/main/TODO.md#planned-to-v030)
-
-```shell
-pipx install initvenv
-```
 
 ## [Init Venv Home (Website)](https://initvenv.pages.dev/)
 
