@@ -1,11 +1,12 @@
 import platform
 import shutil
 
+from rich import print
+
 from initvenv.enums.default_options import DefaultOptions
 from initvenv.enums.messages import Messages
 from initvenv.enums.os_types import OsShell
 from initvenv.enums.os_types import OsTypes
-from initvenv.logs import sout
 from initvenv.utils.exceptions import PipxNotFoundError
 
 
@@ -18,7 +19,7 @@ class OsUtils:
         try:
             __os = OsTypes[platform.system().upper()]
         except KeyError as key_err:
-            sout.warn(Messages.ERROR_UNSUPPORTED_OS)  # type: ignore
+            print(Messages.ERROR_UNSUPPORTED_OS)  # type: ignore
             raise KeyError(Messages.ERROR_UNSUPPORTED_OS) from key_err
         return __os
 
@@ -28,7 +29,7 @@ class OsUtils:
         try:
             __shell = OsShell[platform.system().upper()]
         except KeyError as key_err:
-            sout.warn(Messages.ERROR_UNSUPPORTED_OS)  # type: ignore
+            print(Messages.ERROR_UNSUPPORTED_OS)  # type: ignore
             raise KeyError(Messages.ERROR_UNSUPPORTED_OS) from key_err
         return __shell
 
@@ -38,7 +39,7 @@ class OsUtils:
 
     @staticmethod
     def get_os_pipx() -> str:
-        __pipx = shutil.which("pipx")
+        __pipx: str | None = shutil.which("pipx")
         if not __pipx:
             raise PipxNotFoundError
         return __pipx

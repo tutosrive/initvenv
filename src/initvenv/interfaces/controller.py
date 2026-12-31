@@ -50,6 +50,15 @@ class ControllerI(ABC):
 
     @staticmethod
     @abstractmethod
+    def activate() -> bool:
+        """Activate the virtual environment.
+
+        Added in v0.3.0
+        """
+        raise NotImplementedError
+
+    @staticmethod
+    @abstractmethod
     def sync_dependencies() -> bool:
         """Sync dependencies after requirements file change.
 

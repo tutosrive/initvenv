@@ -3,22 +3,23 @@ from pathlib import Path
 from typing import Annotated
 from typing import Any
 
+from rich import print
 import typer
 
 from initvenv.controllers import commands
 from initvenv.controllers import env_runner_type
 from initvenv.controllers import service
+from initvenv.enums.commands_names import CommandName
 from initvenv.enums.default_options import DefaultOptions
 from initvenv.enums.messages import Messages
 from initvenv.interfaces.controller import CommandType
 from initvenv.interfaces.controller import ControllerI
-from initvenv.logs import sout
 from initvenv.utils.os_utils import OsTypes
 from initvenv.utils.os_utils import OsUtils
 from initvenv.utils.utils import Utils
 from initvenv.utils.validator import validator
 
-app: typer.Typer = typer.Typer(no_args_is_help=True)
+app: typer.Typer = typer.Typer(no_args_is_help=True, pretty_exceptions_enable=True, rich_markup_mode="rich")
 validator.validate()
 
 
@@ -37,8 +38,9 @@ class PipController(ControllerI):
 
         Added in v0.3.0
         """
-        sout.inf(Messages.RUNNING_CREATE_COMMAND_START.format(envtype=env_runner_type))  # type: ignore
-        __res: bool = PipController.__exe_command_with_venv(cmd=commands.create_venv(), cmd_type=CommandType.PYTHON, options=[name], general=True)
+        print(Messages.RUNNING_CREATE_COMMAND_START.format(envtype=env_runner_type))  # type: ignore
+        __ok: bool = False
+        __res: bool = PipController.__exe_command_with_venv(cmd_name=CommandName.PIP_CREATE_VENV, cmd=commands.create_venv(), cmd_type=CommandType.PYTHON, options=[name], general=True)
         if __res and complete_workflow:
             Utils.save_venv_config(name=name)
             __venv_path: Path = Path(Utils.get_venv_name())
@@ -46,13 +48,27 @@ class PipController(ControllerI):
             __install_res: bool = PipController.install(__req_file.resolve().absolute())
             if __install_res:
                 if OsUtils.get_os() is not OsTypes.WINDOWS:
-                    sout.suc(Messages.RUNNING_CREATE_COMMAND_END_POSIX.format(envtype=env_runner_type, name=__venv_path.name))  # type: ignore
+                    print(Messages.RUNNING_CREATE_COMMAND_END_POSIX.format(envtype=env_runner_type, name=__venv_path.name))  # type: ignore
                 else:
-                    sout.suc(Messages.RUNNING_CREATE_COMMAND_END_WINDOWS.format(envtype=env_runner_type, name=__venv_path.name))  # type: ignore
-                return True
-            sout.err(Messages.RUNNING_CREATE_COMMAND_END_MIDDLE_ERROR.format(envtype=env_runner_type))  # type: ignore
-            return False
-        sout.err(Messages.RUNNING_CREATE_COMMAND_END_ERROR.format(envtype=env_runner_type))  # type: ignore
+                    print(Messages.RUNNING_CREATE_COMMAND_END_WINDOWS.format(envtype=env_runner_type, name=__venv_path.name))  # type: ignore
+                __ok = True
+            else:
+                print(Messages.RUNNING_CREATE_COMMAND_END_MIDDLE_ERROR.format(envtype=env_runner_type))  # type: ignore
+        else:
+            print(Messages.RUNNING_CREATE_COMMAND_END_ERROR.format(envtype=env_runner_type))  # type: ignore
+        PipController.activate()
+        return __ok
+
+    @staticmethod
+    @app.command(name="activate")
+    @app.command(name="act", hidden=True)
+    def activate() -> bool:
+        print(Messages.RUNNING_ACTIVATE_COMMAND_START.format(envtype=env_runner_type))  # type: ignore
+        __res: bool = service.activate_environment(Utils.get_venv_name())
+        if __res:
+            print(Messages.RUNNING_ACTIVATE_COMMAND_END.format(envtype=env_runner_type))  # type: ignore
+            return True
+        print(Messages.RUNNING_ACTIVATE_COMMAND_END_ERROR.format(envtype=env_runner_type))  # type: ignore
         return False
 
     @staticmethod
@@ -69,13 +85,12 @@ class PipController(ControllerI):
 
         Added in v0.3.0
         """
-        # __venv_name: str = validator.venv_name
-        sout.inf(Messages.RUNNING_INSTALL_COMMAND_START.format(envtype=env_runner_type))  # type: ignore
-        __res: bool = PipController.__exe_command_with_venv(cmd=commands.install_dependencies(), options=["-r", file.__str__()])
+        print(Messages.RUNNING_INSTALL_COMMAND_START.format(envtype=env_runner_type))  # type: ignore
+        __res: bool = PipController.__exe_command_with_venv(cmd_name=CommandName.PIP_INSTALL, cmd=commands.install_dependencies(), options=["-r", file.__str__()])
         if __res:
-            sout.suc(Messages.RUNNING_INSTALL_COMMAND_END.format(envtype=env_runner_type))  # type: ignore
+            print(Messages.RUNNING_INSTALL_COMMAND_END.format(envtype=env_runner_type))  # type: ignore
             return True
-        sout.err(Messages.RUNNING_INSTALL_COMMAND_END_ERROR.format(envtype=env_runner_type))  # type: ignore
+        print(Messages.RUNNING_INSTALL_COMMAND_END_ERROR.format(envtype=env_runner_type))  # type: ignore
         return False
 
     @staticmethod
@@ -140,7 +155,7 @@ class PipController(ControllerI):
         return True
 
     @staticmethod
-    def __exe_command_with_venv(*, cmd: list[str], cmd_type: CommandType = CommandType.PIP, options: list[Any], general: bool = False) -> bool:
+    def __exe_command_with_venv(*, cmd_name: str, cmd: list[str], cmd_type: CommandType = CommandType.PIP, options: list[Any], general: bool = False) -> bool:
         """Run a command with the environment.
 
         Added in v0.3.0
@@ -149,5 +164,5 @@ class PipController(ControllerI):
         if cmd_type is CommandType.PYTHON:
             __executable_path = OsUtils.get_os_python() if general else validator.python_executable
         if __executable_path:
-            return service.run_command(command=[__executable_path, *cmd], options=options)
+            return service.run_command(command_name=cmd_name, command=[__executable_path, *cmd], options=options)
         return False
