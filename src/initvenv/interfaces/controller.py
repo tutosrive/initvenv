@@ -41,7 +41,7 @@ class ControllerI(ABC):
 
     @staticmethod
     @abstractmethod
-    def install(file: Path) -> bool:
+    def install(file: Path, *, complete_workflow: bool) -> bool:
         """Install virtual environment dependencies.
 
         Added in v0.3.0
