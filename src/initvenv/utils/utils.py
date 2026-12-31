@@ -33,8 +33,6 @@ class Utils:
         __name_absolute: str = Path(value).absolute().__str__()
         with config_file_path.open() as file:
             __data = json.load(file)
-        print(__data.get(key))
-        print(__name_absolute)
         if not __data.get(key) or __data.get(key) != __name_absolute:
             __data[key] = __name_absolute
         with config_file_path.open(mode="w") as file:

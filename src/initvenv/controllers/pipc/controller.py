@@ -64,12 +64,13 @@ class PipController(ControllerI):
     @app.command(name="act", hidden=True)
     def activate() -> bool:
         print(Messages.RUNNING_ACTIVATE_COMMAND_START.format(envtype=env_runner_type))  # type: ignore
-        __res: bool = service.activate_environment(Utils.get_venv_name())
-        if __res:
-            print(Messages.RUNNING_ACTIVATE_COMMAND_END.format(envtype=env_runner_type))  # type: ignore
-            return True
-        print(Messages.RUNNING_ACTIVATE_COMMAND_END_ERROR.format(envtype=env_runner_type))  # type: ignore
-        return False
+        service.activate_environment(Utils.get_venv_name(), env_runner_type)
+        # TODO: Catch an execution result before change the SHELL
+        # if __res:
+        #     print(Messages.RUNNING_ACTIVATE_COMMAND_END.format(envtype=env_runner_type))  # type: ignore
+        #     return True
+        # print(Messages.RUNNING_ACTIVATE_COMMAND_END_ERROR.format(envtype=env_runner_type))  # type: ignore
+        return True
 
     @staticmethod
     @app.command(name="install")
