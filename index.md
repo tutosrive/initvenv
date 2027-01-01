@@ -22,15 +22,15 @@ title: InitVenv - CLI tool
 - [Table of Contents](#table-of-contents)
 - [Features](#features)
 - [Requirements](#requirements)
-- [Important Notes](#important-notes)
 
-**InitVenv** is a cross-platform automation tool that streamlines Python development workflow by automatically creating Python virtual environments, installing project dependencies from `requirements.txt`, and activating the environment with a single command execution. Currently supports **Windows** and **Linux**, with **macOS** support planned for future releases.
+**Init Venv** is a cross-platform automation tool that streamlines Python development workflow by automatically creating Python virtual environments, installing project dependencies from `requirements.txt`, and activating the environment with a single command execution. Currently supports **Windows**, **Linux** and **macOS**.
+
+So, soon the versions to use initvenv with [`uv`](https://github.com/astral-sh/uv/), [`virtualenv`](https://github.com/pypa/virtualenv), [`poetry`](https://github.com/python-poetry/poetry) and hatch will be available.
 
 ## Features
 
 - **One-command setup**: Create Python virtual environment, install requirements, and activate with a single command
-- **Cross-platform support**: Works on Windows and Linux systems
-- **Windows integration**: Works seamlessly with Windows File Explorer
+- **Cross-platform support**: Works on Windows, MacOs and Linux systems
 - **Automatic detection**: Finds and installs requirements from `requirements.txt` automatically
 - **Path flexibility**: Supports both absolute and relative paths
 - **Zero configuration**: Just run and go
@@ -38,10 +38,4 @@ title: InitVenv - CLI tool
 ## Requirements
 
 - Python installed and added to system PATH
-- **Windows** or **Linux** operating system
-
-## Important Notes
-
-- The `requirements.txt` file must contain the dependencies **before** running InitVenv
-- The program will not understand requirements once the virtual environment is created
-- Available for Windows and Linux systems
+- **Windows**, **MacOs** or **Linux** operating system
