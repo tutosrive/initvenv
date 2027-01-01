@@ -27,7 +27,7 @@ pipx install initvenv
 > `initvenv` is currently tested only on **Linux**. However, cross-platform code is already implemented for **Linux**, **macOS (Darwin)**, and **Windows**, so it should work on all three systems. If you run into any bugs or unexpected behavior on macOS or Windows, please open an issue with the details so it can be addressed.
 
 > [!NOTE]
-> Current release and planned features: [v0.3.0](https://github.com/tutosrive/initvenv/blob/main/TODO.md#planned-to-v030)
+> Current release and planned features: [v0.3.*](https://github.com/tutosrive/initvenv/blob/main/TODO.md#planned-to-v030)
 
 ## [Init Venv Home (Website)](https://initvenv.pages.dev/)
 
