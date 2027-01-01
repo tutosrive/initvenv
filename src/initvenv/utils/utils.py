@@ -63,6 +63,11 @@ class Utils:
         return __name
 
     @staticmethod
+    def get_venv_simple_name() -> str:
+        __venv: str = Utils.get_venv_name()
+        return Path(__venv).name
+
+    @staticmethod
     def find_first_file_or_none(pattern: str, base_path: str = ".") -> Path | None:
         return next(Path(base_path).glob(pattern=pattern), None)
 

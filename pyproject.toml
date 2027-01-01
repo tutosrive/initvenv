@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "initvenv"
-version = "0.3.0"
+version = "0.3.0.1"
 description = "CLI tool to initialize/manage Python virtual environments instantly with a catalog of commands"
 readme = { file = "README.md", content-type = "text/markdown", charset = "utf-8" }
 license = "GPL-3.0"
@@ -21,13 +21,13 @@ keywords = [
     "dev-automation",
     "fast-python-start",
     "project-starter",
-    "uv-commands"
+    "uv-commands",
 ]
 
 dependencies = [
     "chromologger>=0.3.1,<0.4",
     "typer==0.30.1",
-    "catcho>=0.2.0,<0.2.5"
+    "catcho>=0.2.0,<0.2.5",
 ]
 
 requires-python = ">=3.11"
@@ -46,7 +46,7 @@ classifiers = [
     "Environment :: Console",
     "Operating System :: Microsoft :: Windows",
     "Operating System :: POSIX :: Linux",
-    "Operating System :: MacOS :: MacOS X"
+    "Operating System :: MacOS :: MacOS X",
 ]
 
 # for future versions
@@ -63,10 +63,9 @@ dev = ["build"]
 Homepage = "https://initvenv.pages.dev"
 Repository = "https://github.com/tutosrive/initvenv"
 Issues = "https://github.com/tutosrive/initvenv/issues"
-Source = "https://github.com/tutosrive/initvenv"
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+package-dir = { "" = "src" }
 packages = { find = { where = ["src"] } }
 
 [project.scripts]
