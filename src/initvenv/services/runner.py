@@ -57,18 +57,18 @@ class RunnerService:
     def activate_environment(self, venv_name: str, env_runner_type: EnvironmentType) -> bool:
         try:
             __venv_path: Path = Path(venv_name)
-            __venv_path_parent: str = __venv_path.parent.__str__()
             __simple_name: str = __venv_path.name
             __bin: Path = __venv_path / ("bin" if OsUtils.get_os() is not OsTypes.WINDOWS else "Scripts")
             __bin_path: str = __bin.resolve().absolute().__str__()
             __env: dict[str, str] = os.environ.copy()
             __env["VIRTUAL_ENV_PROMPT"] = venv_name
             __env["PATH"] = f"{__bin_path}{os.pathsep}{__env.get('PATH')}"
-            __env["PS1"] = f"({__simple_name}) \\u@\\h:{__venv_path_parent}\\$ "
+            __env["PS1"] = f"({__simple_name}) \\u@\\h:\\w\\$ "
             if __env.get("PYTHONHOME"):
                 __env.pop("PYTHONHOME")
             __shell: str = __env.get("SHELL", OsUtils.get_os_shell())
             print(Messages.RUNNING_ACTIVATE_COMMAND_END.format(envtype=env_runner_type))
+            os.chdir(__venv_path.resolve().absolute().parent.__str__())
             os.execvpe(__shell, [__shell, "--norc"], __env)
         except FileNotFoundError:
             return False
