@@ -6,6 +6,7 @@ class DefaultOptions(StrEnum):
 
     INTERNAL_CONFIG_FILE_NAME = "pip.json"
     RELATIVE_VENV_NAME = ".venv"
+    MATCH_VENV_BIN = "*/*/bin"
     MATCH_VENV_PYTHON_PATH_POSIX = "*/bin/python"
     MATCH_VENV_PYTHON_PATH_WINDOWS = "*/Scripts/python.exe"
     MATCH_VENV_PIP_PATH_POSIX = "*/bin/pip"

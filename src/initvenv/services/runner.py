@@ -56,7 +56,9 @@ class RunnerService:
 
     def activate_environment(self, venv_name: str, env_runner_type: EnvironmentType) -> bool:
         try:
+            # __current_path: str = Path().resolve().absolute().__str__()
             __venv_path: Path = Path(venv_name)
+            __abs_venv_path: str = __venv_path.resolve().absolute().parent.__str__()
             __simple_name: str = __venv_path.name
             __bin: Path = __venv_path / ("bin" if OsUtils.get_os() is not OsTypes.WINDOWS else "Scripts")
             __bin_path: str = __bin.resolve().absolute().__str__()
@@ -67,9 +69,10 @@ class RunnerService:
             if __env.get("PYTHONHOME"):
                 __env.pop("PYTHONHOME")
             __shell: str = __env.get("SHELL", OsUtils.get_os_shell())
-            print(Messages.RUNNING_ACTIVATE_COMMAND_END.format(envtype=env_runner_type))
-            os.chdir(__venv_path.resolve().absolute().parent.__str__())
-            os.execvpe(__shell, [__shell, "--norc"], __env)
+            if __bin.absolute().exists():
+                print(Messages.RUNNING_ACTIVATE_COMMAND_END.format(envtype=env_runner_type))
+                os.chdir(__abs_venv_path)
+                os.execvpe(__shell, [__shell, "--norc"], __env)
         except FileNotFoundError:
             return False
         except KeyError:

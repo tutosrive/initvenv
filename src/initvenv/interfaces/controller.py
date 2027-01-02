@@ -50,7 +50,7 @@ class ControllerI(ABC):
 
     @staticmethod
     @abstractmethod
-    def activate() -> bool:
+    def activate(path: Path | None) -> bool:
         """Activate the virtual environment.
 
         Added in v0.3.0
