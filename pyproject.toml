@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "initvenv"
-version = "0.3.0.1"
+version = "0.3.0.2"
 description = "CLI tool to initialize/manage Python virtual environments instantly with a catalog of commands"
 readme = { file = "README.md", content-type = "text/markdown", charset = "utf-8" }
 license = "GPL-3.0"
@@ -57,7 +57,13 @@ classifiers = [
 #poetry = ["poetry==2.5.3"]
 
 [dependency-groups]
-dev = ["build"]
+dev = [
+    "build",
+    "uv==0.14.0",
+    "hatch==1.18.2",
+    "virtualenv==21.19.0",
+    "poetry==2.5.3",
+]
 
 [project.urls]
 Homepage = "https://initvenv.pages.dev"

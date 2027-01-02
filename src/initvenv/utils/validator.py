@@ -3,13 +3,13 @@ from pathlib import Path
 from typing import Any
 
 from catcho import manual_catcho  # type: ignore
-from rich import print
+from rich import print  # type: ignore
 
 from initvenv.configs import config_file_path
 from initvenv.enums.default_options import DefaultOptions
 from initvenv.enums.messages import Messages
 from initvenv.enums.os_types import OsTypes
-from initvenv.logs import logger
+from initvenv.logs import logger  # type: ignore
 from initvenv.utils.exceptions import FileConfigNotExistsError
 from initvenv.utils.exceptions import NeedCreateNewVenvError
 from initvenv.utils.exceptions import PipNotFoundError
@@ -23,7 +23,7 @@ __msg_handler: Messages = Messages.ERROR_MISSING_SOMETHING_GENERIC
 
 def handler_catcho_for_validator(e: Exception | None, *args, **kwargs) -> None:  # type: ignore
     if e:
-        logger.log_e(e)
+        logger.log_e(e)  # type: ignore
     print(__msg_handler)  # type: ignore
 
 
@@ -50,7 +50,7 @@ class Validator:
             raise value[1]
 
     def validate(self) -> None:
-        __config: dict[str, str] = {}
+        __config: dict[str, str] = {"name": "", "pip": "", "python": ""}
         for default in self.__defaults:
             self.check_basic_files(default)
         if self.__old_venv:
@@ -58,9 +58,10 @@ class Validator:
                 __config["python"] = self.__python_executable.absolute().__str__()
             if self.__pip_executable:
                 __config["pip"] = self.__pip_executable.absolute().__str__()
+            __config["name"] = self.__old_venv.resolve().absolute().__str__()
         with config_file_path.open(encoding="utf-8") as file:
             __tmp: dict[str, str] = json.load(fp=file)
-            Utils.dict_update_keys_values_if_old(old=__tmp, new=__config)
+            __tmp, __config = Utils.dict_update_keys_values_if_old(old=__tmp, new=__config)
             __config = {**__tmp, **__config}
         with config_file_path.open("w") as file:
             json.dump(fp=file, obj=__config)

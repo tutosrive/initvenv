@@ -70,9 +70,11 @@ class PipController(ControllerI):
     @staticmethod
     @app.command(name="activate")
     @app.command(name="act", hidden=True)
-    def activate() -> bool:
+    def activate(path: Annotated[Path | None, typer.Argument(exists=True)] = None) -> bool:
         print(Messages.RUNNING_ACTIVATE_COMMAND_START.format(envtype=env_runner_type))  # type: ignore
-        service.activate_environment(Utils.get_venv_name(), env_runner_type)
+        if path:
+            Utils.save_venv_config(name=path.name, path=path.resolve().absolute().parent.__str__())
+        service.activate_environment(Utils.get_venv_name(discovery=False), env_runner_type)
         # TODO: Catch an execution result before change the SHELL
         # if __res:
         #     print(Messages.RUNNING_ACTIVATE_COMMAND_END.format(envtype=env_runner_type))  # type: ignore
